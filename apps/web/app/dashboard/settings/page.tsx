@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { useRouter } from "next/navigation";
+
 import {
-    Settings, Sun, Moon, Laptop, User, Bell, Link as LinkIcon,
+    Settings, User, Bell, Link as LinkIcon,
     Globe, Users, Download, Sparkles, CreditCard, LogOut, ChevronDown, Monitor,
     PanelLeftClose, PanelLeft, Loader2, ChevronRight
 } from "lucide-react";
@@ -52,8 +52,8 @@ interface AuthResponse {
 }
 
 export default function SettingsPage() {
-    const { theme, resolvedTheme, setTheme } = useTheme();
-    const router = useRouter();
+    const { theme, setTheme } = useTheme();
+    
     const [mounted, setMounted] = useState(false);
     const [activeTab, setActiveTab] = useState("profile");
     const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -234,7 +234,7 @@ export default function SettingsPage() {
                                 <div className="flex items-center justify-between py-4 border-b border-border/50">
                                     <div className="pr-8">
                                         <h3 className="text-[14px] text-foreground font-medium mb-0.5">Password</h3>
-                                        <p className="text-[12px] text-muted-foreground">If you lose access to your email address, you'll be able to log in using your password.</p>
+                                        <p className="text-[12px] text-muted-foreground">If you lose access to your email address, you&apos;ll be able to log in using your password.</p>
                                     </div>
                                     <button className="px-3 py-1.5 rounded-md border border-border text-[13px] font-medium text-foreground hover:bg-muted transition-colors whitespace-nowrap">
                                         Change password
@@ -268,7 +268,7 @@ export default function SettingsPage() {
                                 <div className="flex items-center justify-between py-4 border-b border-border/50">
                                     <div className="pr-8">
                                         <h3 className="text-[14px] text-foreground font-medium mb-0.5">Support access</h3>
-                                        <p className="text-[12px] text-muted-foreground">Grant HypeMind's support team temporary access to your account to help troubleshoot problems or recover content on your behalf. You can revoke access anytime.</p>
+                                        <p className="text-[12px] text-muted-foreground">Grant HypeMind&apos;s support team temporary access to your account to help troubleshoot problems or recover content on your behalf. You can revoke access anytime.</p>
                                     </div>
                                     <button className="w-9 h-5 rounded-full bg-muted-foreground/30 relative transition-colors shrink-0">
                                         <div className="w-3.5 h-3.5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform shadow-sm" />
@@ -278,7 +278,7 @@ export default function SettingsPage() {
                                 <div className="flex items-center justify-between py-4">
                                     <div className="pr-8">
                                         <h3 className="text-[14px] text-foreground font-medium mb-0.5">Delete my account</h3>
-                                        <p className="text-[12px] text-muted-foreground">Permanently delete your account. You'll no longer be able to access your pages or any of the workspaces you belong to.</p>
+                                        <p className="text-[12px] text-muted-foreground">Permanently delete your account. You&apos;ll no longer be able to access your pages or any of the workspaces you belong to.</p>
                                     </div>
                                     <button className="px-3 py-1.5 rounded-md border border-destructive/20 text-[13px] font-medium text-destructive hover:bg-destructive/10 transition-colors whitespace-nowrap">
                                         Delete my account

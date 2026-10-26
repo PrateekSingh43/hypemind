@@ -279,12 +279,12 @@ export function QuickNoteEditor({
           {/* Auto-save indicator */}
           {isSaving !== undefined ? (
             isSaving ? (
-              <span className="text-[11px] text-muted-foreground/50 flex items-center gap-1.5 absolute right-0 top-[-24px]">
+              <span className="text-[11px] text-muted-foreground/50 flex items-center gap-1.5 absolute right-0 -top-6">
                 <Loader2 className="w-3 h-3 animate-spin" />
                 Saving...
               </span>
             ) : lastSaved ? (
-              <span className="text-[11px] text-muted-foreground/40 absolute right-0 top-[-24px]">
+              <span className="text-[11px] text-muted-foreground/40 absolute right-0 -top-6">
                 Auto-saved
               </span>
             ) : null

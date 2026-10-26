@@ -2,7 +2,8 @@
 
 import * as React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ThemeProvider, useTheme } from "next-themes";
+import { ThemeProvider } from "next-themes";
+
 
 
 
@@ -18,3 +19,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 		</ThemeProvider>
 	);
 }
+
+
+
+

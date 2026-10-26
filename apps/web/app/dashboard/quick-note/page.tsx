@@ -345,7 +345,7 @@ function QuickNoteContent() {
           </span>
           {toast.projectId && (
             <>
-              <div className="w-[1px] h-4 bg-border mx-1" />
+              <div className="w-px h-4 bg-border mx-1" />
               <button
                 onClick={() => {
                   if (toast.projectId) {
@@ -359,7 +359,7 @@ function QuickNoteContent() {
               </button>
             </>
           )}
-          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-border">
+          <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-border">
             <div className="h-full bg-primary/60 animate-[shrink_6s_linear_forwards]" />
           </div>
         </div>
@@ -372,7 +372,7 @@ function QuickNoteContent() {
           {title && (
             <>
               <ChevronRight className="w-3 h-3 shrink-0" />
-              <span className="text-[#8A8F98] truncate max-w-[200px]">{title}</span>
+              <span className="text-[#8A8F98] truncate max-w-50">{title}</span>
             </>
           )}
         </div>
@@ -419,17 +419,17 @@ function QuickNoteContent() {
             <DropdownMenuContent
               align="end"
               onCloseAutoFocus={(e) => e.preventDefault()}
-              className="w-56 border-[#27282B] bg-[#121315] text-[#EEEEEE] shadow-xl rounded-[8px] p-1.5"
+              className="w-56 border-[#27282B] bg-[#121315] text-[#EEEEEE] shadow-xl rounded-lg1.5"
             >
               <DropdownMenuItem
-                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-[6px] flex items-center gap-2"
+                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-md flex items-center gap-2"
                 onClick={() => showToast("Added to page")}
               >
                 <FileText className="w-4 h-4" />
                 Add to pages
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-[6px] flex items-center gap-2"
+                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-md flex items-center gap-2"
                 onClick={() => setProjectPopoverOpen(true)}
               >
                 <FolderGit2 className="w-4 h-4" />
@@ -437,7 +437,7 @@ function QuickNoteContent() {
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-[#27282B] my-1.5" />
               <DropdownMenuItem
-                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-[6px] flex items-center gap-2"
+                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-md flex items-center gap-2"
                 onClick={() => {
                   navigator.clipboard.writeText(window.location.href);
                   showToast("Link copied to clipboard");
@@ -447,7 +447,7 @@ function QuickNoteContent() {
                 Copy link
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-[6px] flex items-center gap-2"
+                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-md flex items-center gap-2"
                 onClick={async () => {
                   if (!noteId) return;
                   try {
@@ -465,7 +465,7 @@ function QuickNoteContent() {
                 Duplicate
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-[6px] flex items-center gap-2"
+                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-[#8A8F98] focus:text-[#EEEEEE] focus:bg-[#26272B] rounded-md flex items-center gap-2"
                 onClick={() => {
                   setRenameValue(title);
                   setIsRenaming(true);
@@ -476,7 +476,7 @@ function QuickNoteContent() {
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-[#27282B] my-1.5" />
               <DropdownMenuItem
-                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-red-500/80 focus:text-red-500 focus:bg-red-500/10 rounded-[6px] flex items-center gap-2"
+                className="cursor-pointer py-2 px-3 text-[13px] font-medium text-red-500/80 focus:text-red-500 focus:bg-red-500/10 rounded-mdex items-center gap-2"
                 onClick={async () => {
                   if (!noteId) return;
                   try {
@@ -507,7 +507,7 @@ function QuickNoteContent() {
                   void saveNote({ title: renameValue });
                 }} 
               />
-              <div className="absolute top-[38px] right-0 z-50 bg-[#151618] border border-[#27282B] rounded-[6px] shadow-2xl p-1 flex items-center gap-1.5 w-[360px]">
+              <div className="absolute top-9.5 right-0 z-50 bg-[#151618] border border-[#27282B] rounded-md shadow-2xl p-1 flex items-center gap-1.5 w-90">
                 <div className="flex items-center justify-center w-7 h-7 rounded-[4px] border border-[#27282B] bg-[#0E0F11] shrink-0 text-[#8A8F98]">
                   <FilePenLine className="w-4 h-4" />
                 </div>
@@ -532,7 +532,7 @@ function QuickNoteContent() {
         </div>
       </div>
 
-      <div className="flex flex-col flex-1 min-h-0 max-w-[720px] w-full mx-auto px-6 md:px-0">
+      <div className="flex flex-col flex-1 min-h-0 max-w-180 w-full mx-auto px-6 md:px-0">
         <QuickNoteEditor
           title={title}
           tags={tags}
