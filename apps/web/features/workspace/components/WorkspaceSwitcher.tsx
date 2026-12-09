@@ -1,18 +1,21 @@
-import { WorkspaceSummary } from "../types/sidebar";
+import { WorkspaceSummary } from "../types/workspace";
 import {
   DropdownMenu,
   DropdownMenuItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@repo/ui/components/dropdown-menu";
-import { useState, type FormEvent } from "react";
+import { useContext, useState, type FormEvent } from "react";
 
 import { Check, ChevronDown, Loader2, Plus } from "lucide-react";
+
+import { useCreateWorkspcae } from "../hooks/useCreateWorkspace";
+import { WorkspaceContext } from "./workspaceContext";
 
 interface WorkspaceSwitcherProps {
   // server/domain data
   workspaces: WorkspaceSummary[];
-  currentWorkspace: WorkspaceSummary | null;
+  activeWorkspace: WorkspaceSummary | null;
   activeWorkspaceId: string | null;
 
   //user display data
@@ -35,9 +38,6 @@ interface WorkspaceSwitcherProps {
 }
 
 export function WorkspaceSwitcher({
-  workspaces,
-  currentWorkspace,
-  activeWorkspaceId,
   isCollapsed,
   userName,
   userEmail,
@@ -47,7 +47,10 @@ export function WorkspaceSwitcher({
   onCreateWorkspace,
 }: WorkspaceSwitcherProps) {
   const [newWorkspaceName, setNewWorkspaceName] = useState<string>("");
+ const {activeWorkspaceId , activeWorkspace , workspaces} = useContext(WorkspaceContext) ; 
 
+
+  const createdWorkspace = useCreateWorkspcae() ; 
   const handleCreateWorkspaceSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -55,8 +58,13 @@ export function WorkspaceSwitcher({
 
     if (!trimmedName) return;
 
-    onCreateWorkspace(trimmedName);
-    setNewWorkspaceName("");
+    /*  rather then haveing this can we have this or not */
+    createdWorkspace.mutate({name:trimmedName}) 
+
+  /*   onCreateWorkspace(trimmedName);
+    setNewWorkspaceName(""); and if we are doing the thing like above then do we even need the oncreateWorkspace or not as it is getting used at lot of places 
+    okay so not exactly its is only in the prop and then destrctured in the main function and for that 
+    */
   };
 
   if (isCollapsed) return null;
@@ -66,7 +74,7 @@ export function WorkspaceSwitcher({
       <DropdownMenuTrigger asChild>
         <div className="flex  items-center ml-2 gap-1 flex-1 min-w-0 hover:bg-muted px-1.5 py-1 rounded-md transition-colors cursor-pointer group/logo ">
           <span className="text-[14px] font-medium truncate text-foreground">
-            {currentWorkspace?.name ?? userName}
+            {activeWorkspace?.name ?? userName}
           </span>
           <ChevronDown className="w-3.5 h-3.5 text-muted-foreground shrink-0 opacity-0 group-hover/logo:opacity-100 transition-opacity" />
         </div>
@@ -76,19 +84,19 @@ export function WorkspaceSwitcher({
         <div className="flex items-center gap-3 px-3 py-3">
           {/* Parent container for the Header */}
           <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center text-foreground font-medium text-lg shrink-0 border border-border/50">
-            {(currentWorkspace?.name ?? userName).charAt(0).toUpperCase()}
+            {(activeWorkspace?.name ?? userName).charAt(0).toUpperCase()}
           </div>
 
           <div className="flex flex-col min-w-0">
             {/* information container  */}
             <span className="text-[14px] font-semibold text-foreground truncate">
-              {currentWorkspace?.name ?? "Loading workspace"}
+              {activeWorkspace?.name ?? "Loading workspace"}
             </span>
             <span className="text-[12px] text-muted-foreground truncate">
-              {currentWorkspace
-                ? `${currentWorkspace.role.toLowerCase()} -
-                         ${currentWorkspace.memberCount} 
-                         member${currentWorkspace.memberCount === 1 ? "" : "s"}`
+              {activeWorkspace
+                ? `${activeWorkspace.role.toLowerCase()} -
+                         ${activeWorkspace.memberCount} 
+                         member${activeWorkspace.memberCount === 1 ? "" : "s"}`
                 : "Syncing..."}
             </span>
           </div>

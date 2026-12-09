@@ -1,3 +1,5 @@
+// C:\Users\prate\hypemind\apps\web\app\providers\auth-provider.ts
+
 "use client";
 
 import {

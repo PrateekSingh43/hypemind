@@ -1,6 +1,6 @@
 export * from "./components/Sidebar";
 export * from "./components/SidebarItem";
-export * from "./components/WorkspaceSwitcher";
+export * from "../workspace/components/WorkspaceSwitcher";
 export * from "./components/QuickNotesSection";
 export * from "./components/PagesSection";
 export * from "./components/ProjectsSection";

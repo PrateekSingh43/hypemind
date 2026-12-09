@@ -47,11 +47,11 @@ export async function listWorkspacesService(userId: string) {
 export async function createWorkspaceService(userId: string, name: string) {
   const cleanName = name.trim();
 
-  if (cleanName.length < 2) {
+  if (cleanName.length < 3) {
     throw new BadRequestError("Workspace name must be at least 2 characters");
   }
 
-  if (cleanName.length > 80) {
+  if (cleanName.length > 35) {
     throw new BadRequestError("Workspace name must be 80 characters or less");
   }
 

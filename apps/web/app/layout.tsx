@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Syne } from "next/font/google";
 
 import { AppProvider } from "./provider";
+// @ts-expect-error Next.js handles this stylesheet import at runtime.
 import "./globals.css";
 
 const inter = Inter({
@@ -38,4 +39,4 @@ export default function RootLayout({
 			</body>
 		</html>
 	);
-}
+}
